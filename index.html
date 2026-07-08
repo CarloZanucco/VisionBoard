@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Vision Board · 2031</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0D0F0E;
+    --text: #E8E4DC;
+    --gold: #C8A96E; --gold-a: #8B6914;
+    --green: #7EC8A4; --green-a: #2D7A56;
+    --orange: #E87C5A; --orange-a: #A33A1A;
+    --purple: #A78BCA; --purple-a: #5A3A8A;
+    --blue: #5BB8D4; --blue-a: #1A6A8A;
+  }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Georgia', 'Times New Roman', serif;
+    min-height: 100vh;
+  }
+  #bg-glow {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(200,169,110,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(91,184,212,0.05) 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 50%, rgba(126,200,164,0.03) 0%, transparent 70%);
+  }
+  header {
+    position: sticky; top: 0; z-index: 10;
+    border-bottom: 1px solid rgba(200,169,110,0.2);
+    padding: 0 1.5rem;
+    background: rgba(13,15,14,0.95);
+    backdrop-filter: blur(20px);
+  }
+  .header-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 64px; gap: 1rem; flex-wrap: wrap; padding: 0.5rem 0;
+  }
+  .logo { width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, #C8A96E, #7EC8A4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: bold; color: #0D0F0E; letter-spacing: -0.5px; }
+  .kicker { font-size: 0.65rem; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; }
+  .nav-btn {
+    padding: 0.35rem 0.9rem; border-radius: 20px; border: 1px solid rgba(200,169,110,0.2);
+    background: transparent; color: #777; font-size: 0.72rem; letter-spacing: 0.08em;
+    cursor: pointer; transition: all 0.2s; font-family: inherit;
+  }
+  .nav-btn.active { border-color: var(--gold); background: rgba(200,169,110,0.15); color: var(--gold); }
+  .act-btn { padding: 0.35rem 0.75rem; border-radius: 20px; font-size: 0.72rem; cursor: pointer;
+    font-family: inherit; display: inline-flex; align-items: center; gap: 0.3rem; }
+  .save-btn { border: 1px solid rgba(126,200,164,0.35); background: rgba(126,200,164,0.08); color: var(--green); }
+  .load-btn { border: 1px solid rgba(91,184,212,0.35); background: rgba(91,184,212,0.08); color: var(--blue); }
+  .privacy-pill { font-size: 0.6rem; letter-spacing: 0.1em; padding: 0.2rem 0.5rem; border-radius: 12px;
+    border: 1px solid rgba(232,124,90,0.35); background: rgba(232,124,90,0.08); color: var(--orange); }
+  .privacy-pill.on { border-color: rgba(126,200,164,0.35); background: rgba(126,200,164,0.08); color: var(--green); }
+  .container { max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem; position: relative; z-index: 1; }
+  .area-tabs { display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+  .area-tab { padding: 0.55rem 1.1rem; border-radius: 24px; border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.02); color: #777; font-size: 0.78rem; cursor: pointer;
+    display: flex; align-items: center; gap: 0.45rem; transition: all 0.2s; letter-spacing: 0.04em; font-family: inherit; }
+  .area-tab .badge { background: #2a2a2a; color: #666; border-radius: 10px; padding: 0.1rem 0.45rem;
+    font-size: 0.68rem; font-family: monospace; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+  .card { background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px; overflow: hidden; transition: border-color 0.2s; cursor: pointer; }
+  .chip { font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.18rem 0.55rem; border-radius: 8px; }
+  .bar-track { height: 5px; background: rgba(255,255,255,0.05); border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 3px; transition: width 0.4s ease; }
+  input.pct-input { width: 42px; border-radius: 4px; text-align: center; font-size: 0.82rem; padding: 0.1rem;
+    background: rgba(255,255,255,0.08); font-family: inherit; }
+  textarea.note { width: 100%; min-height: 65px; background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08); border-radius: 7px; color: #bbb; font-size: 0.78rem;
+    padding: 0.55rem; resize: vertical; font-family: inherit; outline: none; }
+  .step-row { display: flex; gap: 0.6rem; margin-bottom: 0.4rem; align-items: flex-start; cursor: pointer;
+    padding: 0.45rem 0.55rem; border-radius: 7px; border: 1px solid transparent; transition: all 0.15s; }
+  .checkbox { width: 17px; height: 17px; border-radius: 4px; flex-shrink: 0; margin-top: 1px;
+    display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+  .modal-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 1rem; }
+  .modal { background: #141614; border-radius: 16px; padding: 2rem; max-width: 520px; width: 100%; }
+  .modal textarea { width: 100%; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 8px; font-size: 0.72rem; padding: 0.6rem; font-family: monospace; resize: none; outline: none; color: #ccc; }
+  .modal-btn { padding: 0.75rem; border-radius: 10px; font-size: 0.82rem; cursor: pointer; font-family: inherit; }
+  .hidden { display: none !important; }
+  .section-label { font-size: 0.65rem; letter-spacing: 0.18em; color: #666; text-transform: uppercase; margin-bottom: 1rem; }
+  .lock-box { padding: 2.5rem 2rem; border-radius: 14px; border: 1px dashed rgba(167,139,202,0.3);
+    background: rgba(167,139,202,0.04); text-align: center; }
+</style>
+</head>
+<body>
+<div id="bg-glow"></div>
+
+<header>
+  <div class="header-inner">
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <div class="logo">CZ</div>
+      <div>
+        <div class="kicker">Vision Board · Partenza Mag 2026</div>
+        <div style="font-size:0.95rem;letter-spacing:0.05em;margin-top:1px;">La Tua Mappa al 2031</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;" id="nav-views"></div>
+    <div style="display:flex;align-items:center;gap:0.4rem;">
+      <span class="privacy-pill" id="privacy-pill">🔒 Dati privati non caricati</span>
+      <button class="act-btn save-btn" onclick="openSave()">↑ Salva</button>
+      <button class="act-btn load-btn" onclick="openLoad()">↓ Carica</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:0.75rem;">
+      <div style="text-align:right;">
+        <div style="font-size:0.6rem;color:#666;letter-spacing:0.1em;text-transform:uppercase;">Progresso Globale</div>
+        <div id="global-pct" style="font-size:1.4rem;color:var(--gold);font-weight:bold;">0%</div>
+      </div>
+      <div style="position:relative;width:44px;height:44px;">
+        <svg width="44" height="44" viewBox="0 0 44 44">
+          <circle cx="22" cy="22" r="18" fill="none" stroke="rgba(200,169,110,0.12)" stroke-width="3"/>
+          <circle id="global-ring" cx="22" cy="22" r="18" fill="none" stroke="#C8A96E" stroke-width="3"
+            stroke-linecap="round" transform="rotate(-90 22 22)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container" id="app"></div>
+
+<!-- SAVE MODAL -->
+<div class="modal-overlay hidden" id="save-modal" onclick="if(event.target===this)closeModals()">
+  <div class="modal" style="border:1px solid rgba(126,200,164,0.25);">
+    <div style="font-size:0.65rem;letter-spacing:0.2em;color:var(--green);text-transform:uppercase;margin-bottom:6px;">Salva Stato</div>
+    <div style="font-size:1.3rem;margin-bottom:4px;">Esporta la tua Vision Board</div>
+    <div style="font-size:0.8rem;color:#666;margin-bottom:1.5rem;">Salva progresso, note e dati finanziari nel tuo file privato. Custodiscilo solo sul tuo dispositivo — non caricarlo mai su GitHub.</div>
+    <div style="background:rgba(126,200,164,0.05);border:1px solid rgba(126,200,164,0.15);border-radius:10px;padding:0.85rem 1rem;margin-bottom:1.25rem;">
+      <div style="font-size:0.7rem;color:var(--green);margin-bottom:4px;">Snapshot del</div>
+      <div id="snapshot-date" style="font-size:0.85rem;color:#ccc;"></div>
+      <div id="snapshot-info" style="font-size:0.72rem;color:#555;margin-top:4px;"></div>
+    </div>
+    <textarea id="export-preview" readonly style="height:120px;color:#666;margin-bottom:1.25rem;"></textarea>
+    <div style="display:flex;gap:0.75rem;">
+      <button class="modal-btn" style="flex:1;background:rgba(126,200,164,0.15);border:1px solid rgba(126,200,164,0.3);color:var(--green);" onclick="downloadFile()">⬇ Scarica dati-privati.json</button>
+      <button class="modal-btn" id="copy-btn" style="flex:1;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);color:#aaa;" onclick="copyToClipboard()">⎘ Copia negli appunti</button>
+    </div>
+    <button class="modal-btn" style="width:100%;margin-top:0.75rem;background:transparent;border:1px solid rgba(255,255,255,0.07);color:#555;font-size:0.78rem;" onclick="closeModals()">Chiudi</button>
+  </div>
+</div>
+
+<!-- LOAD MODAL -->
+<div class="modal-overlay hidden" id="load-modal" onclick="if(event.target===this)closeModals()">
+  <div class="modal" style="border:1px solid rgba(91,184,212,0.25);">
+    <div style="font-size:0.65rem;letter-spacing:0.2em;color:var(--blue);text-transform:uppercase;margin-bottom:6px;">Carica Stato</div>
+    <div style="font-size:1.3rem;margin-bottom:4px;">Carica i tuoi dati privati</div>
+    <div style="font-size:0.8rem;color:#666;margin-bottom:1.5rem;">Carica il file <strong>dati-privati.json</strong> per popolare progresso, note e la vista Finanze.</div>
+    <input type="file" id="file-input" accept=".json" class="hidden" onchange="handleImportFile(event)">
+    <button class="modal-btn" style="width:100%;margin-bottom:1rem;background:rgba(91,184,212,0.08);border:1px solid rgba(91,184,212,0.25);color:var(--blue);" onclick="document.getElementById('file-input').click()">📂 Carica file .json</button>
+    <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+      <div style="flex:1;height:1px;background:rgba(255,255,255,0.07);"></div>
+      <span style="font-size:0.7rem;color:#444;">oppure incolla il codice</span>
+      <div style="flex:1;height:1px;background:rgba(255,255,255,0.07);"></div>
+    </div>
+    <textarea id="import-text" style="height:140px;margin-bottom:0.5rem;" placeholder='{ "version": "2.0", "progress": { ... }, "finance": { ... } }'></textarea>
+    <div id="import-error" style="font-size:0.75rem;color:var(--orange);margin-bottom:1rem;display:none;"></div>
+    <div style="display:flex;gap:0.75rem;margin-top:0.75rem;">
+      <button class="modal-btn" style="flex:1;background:rgba(91,184,212,0.15);border:1px solid rgba(91,184,212,0.35);color:var(--blue);" onclick="handleImportText()">↑ Importa codice</button>
+      <button class="modal-btn" style="flex:1;background:transparent;border:1px solid rgba(255,255,255,0.07);color:#555;" onclick="closeModals()">Annulla</button>
+    </div>
+    <div style="font-size:0.72rem;color:#444;margin-top:1rem;text-align:center;">⚠ Il caricamento sovrascriverà lo stato attuale in questa sessione</div>
+  </div>
+</div>
+
+<script>
+// ─── DATI STRUTTURA (PUBBLICI — nessuna cifra finanziaria) ────────────
+const AREAS = [
+  { id:"carriera", label:"Carriera & Business", icon:"◈", color:"#C8A96E", accent:"#8B6914",
+    description:"CFO → Exit strategico 2031 → B&B", objectives:[
+    { id:"c1", title:"AI Integration in Tesy", horizon:"Mag 2026 – Fine 2026", kpi:"% processi automatizzati",
+      steps:["Mappare i processi inefficienti (estate 2026)","Selezionare e implementare 2 tool AI pilota (autunno 2026)","Formare il team sull'uso degli strumenti","Misurare riduzione ore/settimana entro fine 2026"] },
+    { id:"c2", title:"Consolidamento valore aziendale", horizon:"2027–2029", kpi:"Valore stimato quota",
+      steps:["Definire KPI finanziari triennali con CdA (2026)","Ottimizzare struttura dei costi (2027)","Sviluppare nuove linee di ricavo AI-driven (2027–2028)","Aggiornare valutazione quota annualmente"] },
+    { id:"c3", title:"Exit strategico Tesy", horizon:"2030–2031", kpi:"Cessione quote",
+      steps:["Strutturare holding con commercialista (2027)","Negoziare condizioni di uscita (2030)","Due diligence e cessione quote (2031)","Reinvestimento liquidità post-exit"] },
+    { id:"c4", title:"Progetto B&B con moglie", horizon:"Post 2031", kpi:"Milestone completate (5)",
+      steps:["Ricerca location ideale (2029–2030)","Business plan strutturato (2030)","Acquisizione proprietà (2031)","Lavori e setup colture (2031–2032)","Apertura B&B (2032–2033)"] },
+  ]},
+  { id:"finanze", label:"Libertà Finanziaria", icon:"◎", color:"#7EC8A4", accent:"#2D7A56",
+    description:"FI Number → 2031", objectives:[
+    { id:"f1", title:"Aumentare PAC mensile", horizon:"Mag 2026 – Fine 2026", kpi:"Investimento mensile PAC",
+      steps:["Portare il PAC al primo livello target (entro giu 2026)","Aggiungere ETF obbligazionario per bilanciamento (2026)","Raggiungere il PAC obiettivo entro fine 2026","Revisione allocazione ogni 6 mesi"] },
+    { id:"f2", title:"Costruire il portafoglio investito", horizon:"2027–2028", kpi:"Portafoglio totale investito",
+      steps:["Consolidare PAC con DCA costante","Investire il flusso libero eccedente","Mantenere 6 mesi di spese come liquidità di sicurezza","Review annuale con consulente indipendente"] },
+    { id:"f3", title:"Pianificazione fiscale exit", horizon:"2027–2031", kpi:"Struttura holding ottimizzata",
+      steps:["Consulenza su struttura holding (entro fine 2026) — PRIORITÀ","Eventuale trasformazione/conferimento quote (2027)","Ottimizzazione fiscale pre-cessione (2029–2030)","Struttura post-exit per gestione liquidità"] },
+    { id:"f4", title:"FI Number raggiunto", horizon:"2031", kpi:"Patrimonio liquido post-exit",
+      steps:["Accumulo portafoglio progressivo 2026–2031","Cessione quote Tesy (2031)","Reinvestimento in portafoglio diversificato","Generare rendite dal patrimonio (regola del 4%)"] },
+  ]},
+  { id:"salute", label:"Salute & Performance", icon:"◉", color:"#E87C5A", accent:"#A33A1A",
+    description:"Peso stabile · Sportivo · Half Ironman", objectives:[
+    { id:"s1", title:"Stabilizzare il peso", horizon:"Mag 2026 – Fine 2026", kpi:"Peso corporeo (kg)",
+      steps:["Definire piano alimentare con nutrizionista (giu 2026)","Stabilire routine allenamento 4x/settimana","Tracciare peso settimanalmente","Mantenere il peso target per 6 mesi consecutivi"] },
+    { id:"s2", title:"Base triathlon", horizon:"2026–2027", kpi:"Gare completate (2)",
+      steps:["Trovare coach o gruppo di allenamento (estate 2026)","Completare sprint triathlon (autunno 2026)","Strutturare training plan settimanale sostenibile","Completare Olympic distance (2027)"] },
+    { id:"s3", title:"Half Ironman 70.3", horizon:"2029–2031", kpi:"Completamento gara ✦",
+      steps:["Selezione evento target (2028–2029)","Piano allenamento 12–18 mesi specifico","Gestione nutrizione e recovery da atleta","Race day & taglio del traguardo ✦"] },
+    { id:"s4", title:"Salute a lungo termine", horizon:"Continuo", kpi:"Check-up annuali completati (5)",
+      steps:["Check-up medico completo annuale (prossimo: 2026)","Esami del sangue semestrali","Valutazione posturale e fisioterapia preventiva","Gestione stress e qualità del sonno (monitoraggio)"] },
+  ]},
+  { id:"famiglia", label:"Famiglia & Relazioni", icon:"◍", color:"#A78BCA", accent:"#5A3A8A",
+    description:"Papà presente · Famiglia solida · Amicizie vere", objectives:[
+    { id:"fa1", title:"Diventare papà presente", horizon:"Ottobre 2026 →", kpi:"Ore qualità/settimana con figlio (15)",
+      steps:["Definire i confini lavoro/famiglia prima della nascita (lug–set 2026)","Prendere congedo paternità pieno","Stabilire routine quotidiana con figlio","Proteggere weekend come tempo familiare sacro"] },
+    { id:"fa2", title:"Progetto di vita con moglie", horizon:"2026–2031", kpi:"Milestone condivise (5)",
+      steps:["Pianificare almeno 1 viaggio coppia/anno (dal 2027)","Coinvolgere moglie nel progetto B&B progressivamente","Date night regolari (2x/mese minimo)","Condivisione visione familiare","Definire insieme la vision post-2031"] },
+    { id:"fa3", title:"Mantenere le amicizie", horizon:"Continuo", kpi:"Uscite con amici/mese (4)",
+      steps:["Pianificare serate fisse con il gruppo","Weekend fuori con amici 2x/anno","Non lasciare che il lavoro eroda il tempo sociale","Investire nelle relazioni che contano davvero"] },
+  ]},
+  { id:"crescita", label:"Crescita & Stile di Vita", icon:"◐", color:"#5BB8D4", accent:"#1A6A8A",
+    description:"Ortocultura · Viaggi · Sommelier", objectives:[
+    { id:"g1", title:"Ortocultura come hobby strutturato", horizon:"Mag 2026 – 2027", kpi:"Ore pratiche/mese (8)",
+      steps:["Iniziare con orto urbano o piccolo spazio (estate 2026)","Corso pratico di orticoltura base (2026)","Collegare le conoscenze alle colture future del B&B","Produrre almeno 3 ortaggi regolarmente entro 2027"] },
+    { id:"g2", title:"Approfondire il sommelier", horizon:"2026–2028", kpi:"Livelli AIS completati (3)",
+      steps:["Completare livello 2 AIS (autunno 2026)","Completare livello 3 (2027–2028)","Visite a cantine e wine tour in Italia","Costruire cantina personale curata (2028)"] },
+    { id:"g3", title:"Esplorare l'Italia", horizon:"2026–2029", kpi:"Regioni visitate (12)",
+      steps:["2 weekend in regioni nuove/anno","Focus su territori vitivinicoli e rurali (ispirazione B&B)","Abbinare a esperienze di ospitalità per apprendere","Documentare ispirazioni per il progetto futuro"] },
+    { id:"g4", title:"Viaggi internazionali", horizon:"2027–2031", kpi:"Paesi visitati (8)",
+      steps:["1 viaggio internazionale/anno minimo (dal 2027)","Misto: avventura + cultura + gastronomia","Coinvolgere moglie nella pianificazione","Includere destinazioni B&B di ispirazione (Provenza, Toscana, ecc.)"] },
+  ]},
+];
+
+const initialProgress = { c1:0,c2:5,c3:0,c4:0, f1:0,f2:3,f3:0,f4:3, s1:30,s2:0,s3:0,s4:15, fa1:20,fa2:15,fa3:50, g1:0,g2:33,g3:10,g4:0 };
+
+// ─── STATO ────────────────────────────────────────────────────────────
+let progress = {...initialProgress};
+let notes = {};
+let completedSteps = {};
+let financeData = null;   // popolato SOLO caricando dati-privati.json
+let view = "board";
+let activeArea = "carriera";
+let expandedObj = null;
+
+// ─── UTILITY ──────────────────────────────────────────────────────────
+function hexToRgb(hex){ return `${parseInt(hex.slice(1,3),16)},${parseInt(hex.slice(3,5),16)},${parseInt(hex.slice(5,7),16)}`; }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function statusColor(p){ return p>=75?"#7EC8A4":p>=40?"#C8A96E":"#E87C5A"; }
+function statusLabel(p){ return p>=75?"On Track":p>=40?"In Progresso":p>0?"Avviato":"Da Iniziare"; }
+function areaProgress(a){ const v=a.objectives.map(o=>progress[o.id]||0); return Math.round(v.reduce((s,x)=>s+x,0)/v.length); }
+function globalProgress(){ const all=AREAS.flatMap(a=>a.objectives.map(o=>progress[o.id]||0)); return Math.round(all.reduce((s,x)=>s+x,0)/all.length); }
+
+// ─── NAV ──────────────────────────────────────────────────────────────
+const VIEWS = [["board","Board"],["report","Report"],["timeline","Timeline"],["finanze_view","Finanze"]];
+function renderNav(){
+  document.getElementById("nav-views").innerHTML = VIEWS.map(([v,l])=>
+    `<button class="nav-btn ${view===v?'active':''}" onclick="setView('${v}')">${l}</button>`).join('');
+}
+function setView(v){ view=v; render(); }
+function setArea(id){ activeArea=id; expandedObj=null; render(); }
+function toggleExpand(id){ expandedObj = expandedObj===id?null:id; render(); }
+
+function updatePrivacyPill(){
+  const p=document.getElementById("privacy-pill");
+  if(financeData){ p.textContent="🔓 Dati privati caricati"; p.classList.add("on"); }
+  else { p.textContent="🔒 Dati privati non caricati"; p.classList.remove("on"); }
+}
+function updateGlobal(){
+  const gp = globalProgress();
+  document.getElementById("global-pct").textContent = gp+"%";
+  const C = 2*Math.PI*18;
+  document.getElementById("global-ring").setAttribute("stroke-dasharray", `${C*gp/100} ${C}`);
+}
+
+// ─── STEP / PROGRESS ──────────────────────────────────────────────────
+function toggleStep(objId, i, total){
+  if(!completedSteps[objId]) completedSteps[objId]=new Set();
+  const set = completedSteps[objId];
+  if(set.has(i)) set.delete(i); else set.add(i);
+  progress[objId] = Math.round((set.size/total)*100);
+  render();
+}
+function isStepDone(objId,i){ return (completedSteps[objId]||new Set()).has(i); }
+function saveProgress(id,val){ progress[id]=Math.min(100,Math.max(0,parseInt(val)||0)); render(); }
+function saveNote(id,val){ notes[id]=val; updateGlobal(); }
+
+// ─── RENDER ROUTER ────────────────────────────────────────────────────
+function render(){
+  renderNav(); updateGlobal(); updatePrivacyPill();
+  const app = document.getElementById("app");
+  if(view==="board") app.innerHTML = renderBoard();
+  else if(view==="report") app.innerHTML = renderReport();
+  else if(view==="timeline") app.innerHTML = renderTimeline();
+  else if(view==="finanze_view") app.innerHTML = renderFinanze();
+}
+
+// ─── BOARD ────────────────────────────────────────────────────────────
+function renderBoard(){
+  const area = AREAS.find(a=>a.id===activeArea);
+  const tabs = AREAS.map(a=>{
+    const pct=areaProgress(a), on=a.id===activeArea;
+    return `<button class="area-tab" style="border-color:${on?a.color:'rgba(255,255,255,0.08)'};
+      background:${on?`rgba(${hexToRgb(a.color)},0.12)`:'rgba(255,255,255,0.02)'};color:${on?a.color:'#777'};" onclick="setArea('${a.id}')">
+      <span>${a.icon}</span><span>${a.label}</span>
+      <span class="badge" style="${on?`background:${a.color};color:#0D0F0E;`:''}">${pct}%</span></button>`;
+  }).join('');
+
+  const ap = areaProgress(area);
+  const headerBlock = `
+    <div style="margin-bottom:1.5rem;padding:1.25rem 1.75rem;
+      background:linear-gradient(135deg, rgba(${hexToRgb(area.color)},0.07) 0%, rgba(13,15,14,0.4) 100%);
+      border-radius:14px;border:1px solid rgba(${hexToRgb(area.color)},0.18);
+      display:flex;align-items:center;justify-content:space-between;gap:1rem;">
+      <div>
+        <div style="font-size:0.65rem;letter-spacing:0.2em;color:${area.color};text-transform:uppercase;margin-bottom:4px;">Area Strategica</div>
+        <div style="font-size:1.5rem;letter-spacing:0.02em;">${area.label}</div>
+        <div style="font-size:0.82rem;color:#777;margin-top:4px;">${area.description}</div>
+      </div>
+      <div style="text-align:center;min-width:80px;">
+        <div style="font-size:2.8rem;color:${area.color};line-height:1;">${ap}%</div>
+        <div style="font-size:0.65rem;color:#666;letter-spacing:0.1em;text-transform:uppercase;">completato</div>
+      </div>
+    </div>
+    <div style="margin-bottom:1.75rem;"><div class="bar-track" style="height:3px;">
+      <div class="bar-fill" style="width:${ap}%;background:linear-gradient(90deg,${area.accent},${area.color});"></div></div></div>`;
+
+  const cards = area.objectives.map(obj=>{
+    const pct=progress[obj.id]||0, exp=expandedObj===obj.id;
+    let stepsHtml='';
+    if(exp){
+      const done=(completedSteps[obj.id]||new Set()).size;
+      stepsHtml = `<div style="border-top:1px solid rgba(${hexToRgb(area.color)},0.12);" onclick="event.stopPropagation()">
+        <div style="padding:1rem 1.1rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;">
+            <div style="font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:#555;">Step da completare</div>
+            <div style="font-size:0.65rem;color:${area.color};">${done}/${obj.steps.length} completati</div>
+          </div>
+          ${obj.steps.map((step,i)=>{
+            const d=isStepDone(obj.id,i);
+            return `<div class="step-row" style="background:${d?`rgba(${hexToRgb(area.color)},0.07)`:'transparent'};
+              border-color:${d?`rgba(${hexToRgb(area.color)},0.2)`:'transparent'};" onclick="toggleStep('${obj.id}',${i},${obj.steps.length})">
+              <div class="checkbox" style="border:1.5px solid ${d?area.color:'rgba(255,255,255,0.18)'};background:${d?area.color:'transparent'};">
+                ${d?'<span style="font-size:0.6rem;color:#0D0F0E;font-weight:bold;line-height:1;">✓</span>':''}</div>
+              <span style="font-size:0.78rem;line-height:1.45;color:${d?'#666':'#999'};text-decoration:${d?'line-through':'none'};">${esc(step)}</span>
+            </div>`;
+          }).join('')}
+          <div style="margin-top:0.85rem;">
+            <div style="font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;color:#555;margin-bottom:0.35rem;">Note personali</div>
+            <textarea class="note" placeholder="Aggiungi una nota o aggiornamento..." oninput="saveNote('${obj.id}',this.value)">${esc(notes[obj.id]||'')}</textarea>
+          </div>
+        </div></div>`;
+    }
+    return `<div class="card" style="border-color:${exp?area.color:'rgba(255,255,255,0.07)'};" onclick="toggleExpand('${obj.id}')">
+      <div style="padding:1.1rem 1.1rem 0.85rem;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.65rem;gap:0.4rem;">
+          <div class="chip" style="color:${area.color};background:rgba(${hexToRgb(area.color)},0.09);">${obj.horizon}</div>
+          <div class="chip" style="color:${statusColor(pct)};border:1px solid ${statusColor(pct)}40;">${statusLabel(pct)}</div>
+        </div>
+        <div style="font-size:0.95rem;margin-bottom:0.3rem;line-height:1.35;">${obj.title}</div>
+        <div style="font-size:0.72rem;color:#666;">KPI: ${obj.kpi}</div>
+      </div>
+      <div style="padding:0 1.1rem 1rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem;">
+          <span style="font-size:0.65rem;color:#555;letter-spacing:0.08em;text-transform:uppercase;">Avanzamento</span>
+          <span style="font-size:0.82rem;font-weight:bold;color:${area.color};border-bottom:1px dashed ${area.color}40;padding-bottom:1px;">
+            <input class="pct-input" type="number" min="0" max="100" value="${pct}" style="border:1px solid ${area.color};color:${area.color};"
+              onclick="event.stopPropagation()" onchange="saveProgress('${obj.id}',this.value)">%
+          </span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:linear-gradient(90deg,${area.accent},${area.color});"></div></div>
+      </div>
+      ${stepsHtml}
+    </div>`;
+  }).join('');
+
+  return `<div class="area-tabs">${tabs}</div>${headerBlock}<div class="cards">${cards}</div>`;
+}
+
+// ─── REPORT ───────────────────────────────────────────────────────────
+function renderReport(){
+  const today = new Date().toLocaleDateString("it-IT",{year:"numeric",month:"long",day:"numeric"});
+  const allObjs = AREAS.flatMap(a=>a.objectives.map(o=>({...o,area:a})));
+  const byStatus=(mn,mx)=>allObjs.filter(o=>{const p=progress[o.id]||0;return p>=mn&&p<mx;});
+  const onTrack=byStatus(75,101).length, inProg=byStatus(10,75).length, notStarted=byStatus(0,10).length;
+
+  const stats=[{l:"On Track",c:onTrack,col:"#7EC8A4"},{l:"In Progresso",c:inProg,col:"#C8A96E"},{l:"Da Avviare",c:notStarted,col:"#E87C5A"}]
+    .map(s=>`<div style="padding:1.25rem;border-radius:12px;border:1px solid rgba(${hexToRgb(s.col)},0.15);background:rgba(${hexToRgb(s.col)},0.04);text-align:center;">
+      <div style="font-size:2.2rem;color:${s.col};line-height:1;">${s.c}</div>
+      <div style="font-size:0.7rem;color:#777;margin-top:5px;letter-spacing:0.1em;text-transform:uppercase;">${s.l}</div></div>`).join('');
+
+  const areaBars = AREAS.map(a=>{
+    const pct=areaProgress(a);
+    return `<div style="margin-bottom:0.85rem;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:0.35rem;">
+        <div style="display:flex;align-items:center;gap:0.45rem;"><span style="color:${a.color};">${a.icon}</span><span style="font-size:0.82rem;">${a.label}</span></div>
+        <span style="font-size:0.82rem;color:${a.color};font-family:monospace;">${pct}%</span></div>
+      <div class="bar-track" style="height:7px;"><div class="bar-fill" style="width:${pct}%;background:linear-gradient(90deg,${a.accent},${a.color});height:100%;"></div></div></div>`;
+  }).join('');
+
+  const priorities=[
+    {icon:"◎",text:"Aumentare il PAC mensile al target",area:"Finanze"},
+    {icon:"◈",text:"Consulenza holding con commercialista",area:"Carriera"},
+    {icon:"◉",text:"Piano alimentare con nutrizionista (peso target)",area:"Salute"},
+    {icon:"◐",text:"Iscrizione corso ortocultura base",area:"Crescita"},
+  ].map((it,i)=>`<div style="display:flex;align-items:center;gap:0.7rem;padding:0.55rem 0;border-bottom:${i<3?'1px solid rgba(255,255,255,0.04)':'none'};">
+    <span style="color:#C8A96E;font-size:0.9rem;">${it.icon}</span>
+    <div><div style="font-size:0.82rem;">${it.text}</div><div style="font-size:0.68rem;color:#555;">${it.area}</div></div></div>`).join('');
+
+  const noteEntries = Object.entries(notes).filter(([,v])=>v&&v.trim());
+  let notesHtml='';
+  if(noteEntries.length){
+    notesHtml = `<div><div class="section-label">📝 Le Tue Note</div>${noteEntries.map(([id,note])=>{
+      const obj=AREAS.flatMap(a=>a.objectives).find(o=>o.id===id);
+      const ar=AREAS.find(a=>a.objectives.some(o=>o.id===id));
+      if(!obj||!ar) return '';
+      return `<div style="padding:0.85rem 1rem;border-radius:9px;margin-bottom:0.65rem;border:1px solid rgba(${hexToRgb(ar.color)},0.18);background:rgba(${hexToRgb(ar.color)},0.03);">
+        <div style="font-size:0.72rem;color:${ar.color};margin-bottom:0.3rem;">${obj.title}</div>
+        <div style="font-size:0.82rem;color:#aaa;line-height:1.5;">${esc(note)}</div></div>`;
+    }).join('')}</div>`;
+  }
+
+  return `
+    <div style="margin-bottom:1.75rem;">
+      <div class="kicker">Report di Avanzamento</div>
+      <div style="font-size:1.7rem;">Stato Obiettivi</div>
+      <div style="font-size:0.82rem;color:#555;margin-top:4px;">Aggiornato al ${today} · Partenza: Maggio 2026</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.75rem;">${stats}</div>
+    <div style="margin-bottom:1.75rem;"><div class="section-label">Avanzamento per Area</div>${areaBars}</div>
+    <div style="padding:1.25rem 1.5rem;border-radius:12px;border:1px solid rgba(200,169,110,0.18);background:rgba(200,169,110,0.04);margin-bottom:1.5rem;">
+      <div style="font-size:0.65rem;letter-spacing:0.18em;color:#C8A96E;text-transform:uppercase;margin-bottom:0.85rem;">🎯 Priorità Immediate (Mag–Giu 2026)</div>${priorities}</div>
+    ${notesHtml}`;
+}
+
+// ─── TIMELINE ─────────────────────────────────────────────────────────
+function renderTimeline(){
+  const milestones=[
+    {year:"Mag–Dic 2026",tag:"ORA",items:[
+      {label:"Nascita figlio (Ottobre 2026) ✦",color:"#A78BCA",key:"fa1"},
+      {label:"Aumentare il PAC mensile",color:"#7EC8A4",key:"f1"},
+      {label:"AI integration Tesy: mappatura processi",color:"#C8A96E",key:"c1"},
+      {label:"Stabilizzare il peso",color:"#E87C5A",key:"s1"},
+      {label:"Avviare orto + iscriversi AIS L2",color:"#5BB8D4",key:"g1"},
+      {label:"Consulenza holding fiscale",color:"#7EC8A4",key:"f3"},
+    ]},
+    {year:"2027",items:[
+      {label:"AI integration Tesy completata",color:"#C8A96E",key:"c1"},
+      {label:"Primo sprint triathlon",color:"#E87C5A",key:"s2"},
+      {label:"PAC al livello obiettivo",color:"#7EC8A4",key:"f1"},
+      {label:"Sommelier AIS L2 completato",color:"#5BB8D4",key:"g2"},
+      {label:"Portafoglio: prima milestone",color:"#7EC8A4",key:"f2"},
+    ]},
+    {year:"2028",items:[
+      {label:"Olympic distance triathlon",color:"#E87C5A",key:"s2"},
+      {label:"Sommelier AIS L3 completato",color:"#5BB8D4",key:"g2"},
+      {label:"Portafoglio: milestone intermedia",color:"#7EC8A4",key:"f2"},
+      {label:"Struttura holding ottimizzata",color:"#7EC8A4",key:"f3"},
+    ]},
+    {year:"2029–2030",items:[
+      {label:"Quota Tesy rivalutata al target",color:"#C8A96E",key:"c2"},
+      {label:"Portafoglio: milestone chiave ✦",color:"#7EC8A4",key:"f2"},
+      {label:"Half Ironman 70.3 ✦",color:"#E87C5A",key:"s3"},
+      {label:"Ricerca location B&B avviata",color:"#C8A96E",key:"c4"},
+      {label:"Negoziazione uscita da Tesy",color:"#C8A96E",key:"c3"},
+    ]},
+    {year:"2031",tag:"EXIT",items:[
+      {label:"Exit Tesy — cessione quote ✦✦",color:"#C8A96E",key:"c3"},
+      {label:"FI Number raggiunto ✦✦",color:"#7EC8A4",key:"f4"},
+      {label:"Business plan B&B finalizzato",color:"#C8A96E",key:"c4"},
+      {label:"Fine contratto da CFO",color:"#C8A96E",key:"c3"},
+    ]},
+    {year:"Post 2031",tag:"SOGNO",items:[
+      {label:"Apertura B&B con moglie ✦✦",color:"#C8A96E",key:"c4"},
+      {label:"Colture proprie che alimentano la cucina",color:"#5BB8D4",key:"g1"},
+      {label:"Reddito passivo > spese familiari",color:"#7EC8A4",key:"f4"},
+      {label:"Libertà: lavoro per scelta, non per necessità",color:"#A78BCA",key:"fa2"},
+    ]},
+  ];
+  const tagColors={ORA:"#E87C5A",EXIT:"#C8A96E",SOGNO:"#A78BCA"};
+
+  const rows = milestones.map(m=>{
+    const items = m.items.map(it=>{
+      const star=it.label.includes("✦");
+      return `<div style="display:flex;align-items:center;gap:0.65rem;margin-bottom:0.45rem;padding:0.5rem 0.85rem;border-radius:9px;
+        background:${star?`rgba(${hexToRgb(it.color)},0.06)`:'rgba(255,255,255,0.02)'};
+        border:1px solid rgba(${hexToRgb(it.color)},${star?'0.2':'0.08'});">
+        <div style="width:5px;height:5px;border-radius:50%;background:${it.color};flex-shrink:0;"></div>
+        <span style="font-size:0.82rem;color:${star?it.color:'#bbb'};flex:1;">${it.label}</span>
+        <div style="width:44px;height:3px;background:rgba(255,255,255,0.05);border-radius:2px;overflow:hidden;flex-shrink:0;">
+          <div style="height:100%;width:${progress[it.key]||0}%;background:${it.color};border-radius:2px;"></div></div></div>`;
+    }).join('');
+    const dotCol = m.tag?tagColors[m.tag]:"#C8A96E";
+    return `<div style="display:flex;margin-bottom:2rem;position:relative;">
+      <div style="width:96px;flex-shrink:0;text-align:right;padding-right:1.4rem;padding-top:0.15rem;">
+        <div style="font-size:0.75rem;color:${dotCol};font-weight:bold;letter-spacing:0.04em;line-height:1.3;">${m.year}</div>
+        ${m.tag?`<div style="font-size:0.55rem;letter-spacing:0.15em;margin-top:3px;color:${tagColors[m.tag]};border:1px solid ${tagColors[m.tag]}40;border-radius:6px;padding:0.1rem 0.3rem;display:inline-block;">${m.tag}</div>`:''}
+      </div>
+      <div style="width:10px;height:10px;border-radius:50%;flex-shrink:0;background:${dotCol};margin-top:0.3rem;margin-left:-5px;box-shadow:0 0 ${m.tag?'14px':'8px'} ${m.tag?tagColors[m.tag]:'rgba(200,169,110,0.4)'};"></div>
+      <div style="padding-left:1.25rem;flex:1;">${items}</div></div>`;
+  }).join('');
+
+  const legend = AREAS.map(a=>`<div style="display:flex;align-items:center;gap:0.35rem;">
+    <div style="width:7px;height:7px;border-radius:50%;background:${a.color};"></div>
+    <span style="font-size:0.7rem;color:#666;">${a.label}</span></div>`).join('');
+
+  return `
+    <div style="margin-bottom:1.75rem;">
+      <div class="kicker">Roadmap Strategica</div>
+      <div style="font-size:1.7rem;">Timeline Mag 2026 → 2031+</div>
+      <div style="font-size:0.82rem;color:#555;margin-top:4px;">5 anni · 3 milestone chiave · 1 grande sogno</div>
+    </div>
+    <div style="position:relative;">
+      <div style="position:absolute;left:96px;top:12px;bottom:12px;width:1px;background:linear-gradient(180deg,#E87C5A,#C8A96E,#A78BCA,rgba(167,139,202,0.1));"></div>
+      ${rows}
+    </div>
+    <div style="margin-top:1.5rem;padding:0.85rem 1.25rem;border-radius:10px;border:1px solid rgba(255,255,255,0.05);display:flex;gap:1.25rem;flex-wrap:wrap;align-items:center;">
+      ${legend}<span style="font-size:0.7rem;color:#888;margin-left:auto;">✦ Milestone chiave · ✦✦ Traguardo vita</span></div>`;
+}
+
+// ─── FINANZE (dati SOLO da JSON privato) ──────────────────────────────
+function renderFinanze(){
+  if(!financeData){
+    return `
+      <div style="margin-bottom:1.75rem;">
+        <div style="font-size:0.65rem;letter-spacing:0.2em;color:#7EC8A4;text-transform:uppercase;margin-bottom:4px;">Piano Finanziario</div>
+        <div style="font-size:1.7rem;">Area Riservata</div>
+      </div>
+      <div class="lock-box">
+        <div style="font-size:2.5rem;margin-bottom:0.75rem;">🔒</div>
+        <div style="font-size:1.1rem;color:#A78BCA;margin-bottom:0.5rem;">Dati finanziari privati</div>
+        <div style="font-size:0.85rem;color:#888;line-height:1.6;max-width:440px;margin:0 auto;">
+          Questa sezione contiene patrimonio, flussi e proiezioni: <strong>non è pubblicata online</strong>.<br>
+          Premi <span style="color:#5BB8D4;">↓ Carica</span> in alto e seleziona il tuo file
+          <strong style="color:#ccc;">dati-privati.json</strong> per visualizzarla.
+        </div>
+      </div>`;
+  }
+
+  const F = financeData;
+  const years = F.years || [];
+  const portfolio = F.portfolio || [];
+  const fiNumber = F.fiNumber || 0;
+  const maxVal = Math.max(...portfolio, 1);
+
+  const bars = portfolio.map((val,i)=>{
+    const h=(val/maxVal)*100, isExit=i===portfolio.length-1, aboveFI=val>=fiNumber;
+    return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+      <div style="font-size:0.6rem;color:${aboveFI?'#7EC8A4':'#666'};white-space:nowrap;">${val>=1000?(val/1000).toFixed(1)+'M':val+'k'}</div>
+      <div style="width:100%;height:${h}%;min-height:4px;border-radius:4px 4px 0 0;position:relative;
+        background:${isExit?'linear-gradient(180deg,#7EC8A4,#2D7A56)':aboveFI?'rgba(126,200,164,0.6)':`rgba(126,200,164,${0.2+i*0.08})`};
+        border:${isExit?'1px solid #7EC8A4':'none'};">
+        ${isExit?'<div style="position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:0.65rem;color:#7EC8A4;white-space:nowrap;">EXIT ✦</div>':''}</div></div>`;
+  }).join('');
+  const yearLabels = years.map(y=>`<div style="flex:1;text-align:center;font-size:0.55rem;color:#555;line-height:1.2;">${esc(y)}</div>`).join('');
+
+  const patrimonioHtml = (F.patrimonio||[]).map((it,i,arr)=>{
+    const last=i===arr.length-1;
+    return `<div style="display:flex;justify-content:space-between;align-items:flex-start;padding:0.65rem 1rem;margin-bottom:0.4rem;border-radius:9px;
+      background:${last?`rgba(${hexToRgb(it.color)},0.06)`:'rgba(255,255,255,0.02)'};border:1px solid rgba(${hexToRgb(it.color)},${last?'0.2':'0.08'});">
+      <div><div style="font-size:0.82rem;color:${last?it.color:'#ccc'};">${esc(it.label)}</div>
+        <div style="font-size:0.68rem;color:#555;margin-top:2px;">${esc(it.note||'')}</div></div>
+      <div style="font-size:0.9rem;color:${it.color};font-family:monospace;font-weight:${last?'bold':'normal'};white-space:nowrap;margin-left:1rem;">${esc(it.value)}</div></div>`;
+  }).join('');
+
+  const flussiHtml = (F.flussi||[]).map(it=>{
+    const bold=it.bold;
+    return `<div style="display:flex;justify-content:space-between;align-items:center;padding:0.55rem 1rem;margin-bottom:0.35rem;border-radius:8px;
+      background:rgba(255,255,255,0.02);border:1px solid rgba(${hexToRgb(it.color)},0.1);border-top:${bold?`1px solid rgba(${hexToRgb(it.color)},0.25)`:''};">
+      <span style="font-size:0.8rem;color:${bold?'#ccc':'#888'};">${esc(it.label)}</span>
+      <span style="font-size:0.82rem;color:${it.color};font-family:monospace;">${esc(it.value)}</span></div>`;
+  }).join('');
+
+  const actionsHtml = (F.actions||[]).map((a,i)=>`<div style="display:flex;gap:0.6rem;margin-bottom:0.5rem;font-size:0.8rem;color:#999;line-height:1.45;">
+    <span style="color:#E87C5A;flex-shrink:0;font-weight:bold;">${i+1}.</span><span>${esc(a)}</span></div>`).join('');
+
+  const noteBlock = F.note ? `<div style="margin-top:1rem;padding:0.85rem 1.2rem;border-radius:10px;border:1px solid rgba(167,139,202,0.18);background:rgba(167,139,202,0.04);font-size:0.75rem;color:#888;line-height:1.6;">
+      💡 <strong style="color:#A78BCA;">Nota:</strong> ${esc(F.note)}</div>` : '';
+
+  return `
+    <div style="margin-bottom:1.75rem;">
+      <div style="font-size:0.65rem;letter-spacing:0.2em;color:#7EC8A4;text-transform:uppercase;margin-bottom:4px;">Piano Finanziario · 🔓 Riservato</div>
+      <div style="font-size:1.7rem;">${esc(F.title||'Proiezione 2026 → 2031')}</div>
+      <div style="font-size:0.82rem;color:#555;margin-top:4px;">${esc(F.subtitle||'')}</div>
+    </div>
+    <div style="margin-bottom:2rem;"><div class="section-label">📈 Proiezione Portafoglio Investito</div>
+      <div style="padding:1.25rem;background:rgba(126,200,164,0.04);border-radius:12px;border:1px solid rgba(126,200,164,0.12);">
+        <div style="display:flex;align-items:flex-end;gap:0.4rem;height:140px;margin-bottom:0.5rem;">${bars}</div>
+        <div style="display:flex;align-items:center;gap:0.5rem;margin:0.3rem 0;">
+          <div style="flex:1;height:1px;border-top:1px dashed rgba(126,200,164,0.4);"></div>
+          <span style="font-size:0.65rem;color:#7EC8A4;white-space:nowrap;">FI Number: ${fiNumber>=1000?(fiNumber/1000).toFixed(1)+'M€':fiNumber+'k€'}</span></div>
+        <div style="display:flex;gap:0.4rem;">${yearLabels}</div>
+      </div>
+      ${F.projectionNote?`<div style="font-size:0.72rem;color:#555;margin-top:0.6rem;font-style:italic;">* ${esc(F.projectionNote)}</div>`:''}
+    </div>
+    <div style="margin-bottom:1.75rem;"><div class="section-label">💎 Patrimonio Netto Attuale</div>${patrimonioHtml}</div>
+    <div style="margin-bottom:1.75rem;"><div class="section-label">💸 Flussi Annuali</div>${flussiHtml}</div>
+    <div style="padding:1.1rem 1.4rem;border-radius:11px;border:1px solid rgba(232,124,90,0.25);background:rgba(232,124,90,0.04);">
+      <div style="font-size:0.65rem;letter-spacing:0.15em;color:#E87C5A;text-transform:uppercase;margin-bottom:0.75rem;">⚠️ Azioni Critiche 2026</div>${actionsHtml}</div>
+    ${noteBlock}`;
+}
+
+// ─── SAVE / LOAD ──────────────────────────────────────────────────────
+function exportData(){
+  const stepsExport={};
+  Object.entries(completedSteps).forEach(([k,v])=>{stepsExport[k]=Array.from(v);});
+  return JSON.stringify({
+    version:"2.0",
+    savedAt:new Date().toISOString(),
+    progress, notes, completedSteps:stepsExport,
+    finance: financeData
+  },null,2);
+}
+function openSave(){
+  document.getElementById("snapshot-date").textContent =
+    new Date().toLocaleDateString("it-IT",{year:"numeric",month:"long",day:"numeric",hour:"2-digit",minute:"2-digit"});
+  const nCount=Object.values(notes).filter(v=>v&&v.trim()).length;
+  document.getElementById("snapshot-info").textContent =
+    `Progresso globale: ${globalProgress()}% · ${nCount} note · finanze: ${financeData?'incluse':'non caricate'}`;
+  document.getElementById("export-preview").value = exportData();
+  document.getElementById("save-modal").classList.remove("hidden");
+}
+function openLoad(){
+  document.getElementById("import-text").value="";
+  document.getElementById("import-error").style.display="none";
+  document.getElementById("load-modal").classList.remove("hidden");
+}
+function closeModals(){
+  document.getElementById("save-modal").classList.add("hidden");
+  document.getElementById("load-modal").classList.add("hidden");
+}
+function downloadFile(){
+  const blob=new Blob([exportData()],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url; a.download="dati-privati.json"; a.click();
+  URL.revokeObjectURL(url);
+}
+function copyToClipboard(){
+  navigator.clipboard.writeText(exportData()).then(()=>{
+    const b=document.getElementById("copy-btn");
+    b.textContent="✓ Copiato!"; setTimeout(()=>{b.textContent="⎘ Copia negli appunti";},2000);
+  });
+}
+function applyImport(data){
+  if(!data.progress||!data.version) throw new Error("Formato non valido");
+  progress = {...initialProgress, ...data.progress};
+  notes = data.notes||{};
+  completedSteps={};
+  if(data.completedSteps) Object.entries(data.completedSteps).forEach(([k,v])=>{completedSteps[k]=new Set(v);});
+  if(data.finance) financeData = data.finance;
+  closeModals(); render();
+}
+function handleImportText(){
+  try{ applyImport(JSON.parse(document.getElementById("import-text").value)); }
+  catch{ const e=document.getElementById("import-error"); e.textContent="⚠ Codice non valido. Incolla il JSON esportato in precedenza."; e.style.display="block"; }
+}
+function handleImportFile(ev){
+  const file=ev.target.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=(e)=>{ try{ applyImport(JSON.parse(e.target.result)); }
+    catch{ const er=document.getElementById("import-error"); er.textContent="⚠ File non valido. Usa un file .json esportato dalla Vision Board."; er.style.display="block"; } };
+  reader.readAsText(file);
+}
+
+// ─── AUTO-LOAD OPZIONALE ──────────────────────────────────────────────
+// Se apri il file in LOCALE con dati-privati.json nella stessa cartella,
+// prova a caricarlo automaticamente. Online (GitHub) il file non esiste
+// e la vista Finanze resta bloccata: nessun dato sensibile viene esposto.
+async function tryAutoLoad(){
+  try{
+    const res = await fetch("dati-privati.json", {cache:"no-store"});
+    if(res.ok){ const data = await res.json(); applyImport(data); }
+  }catch(e){ /* file assente o fetch bloccato: normale online */ }
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────
+render();
+tryAutoLoad();
+</script>
+</body>
+</html>
